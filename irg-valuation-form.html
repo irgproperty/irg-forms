@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Property Valuation Request — IRG Property</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C19A5B;
+    --gold-light: #D4B078;
+    --dark: #1C1C1C;
+    --mid: #2E2E2E;
+    --grey: #6B6B6B;
+    --light: #F5F2EE;
+    --border: #D8D0C4;
+    --white: #FFFFFF;
+  }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    min-height: 100vh;
+    padding: 48px 24px;
+  }
+
+  .form-wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--white);
+    border: 1px solid var(--border);
+  }
+
+  .form-header {
+    background: var(--dark);
+    padding: 40px 48px;
+    text-align: center;
+    position: relative;
+  }
+
+  .form-header::after {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 2px;
+    background: var(--gold);
+    margin: 16px auto 0;
+  }
+
+  .form-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--white);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+
+  .form-header p {
+    color: #A0A0A0;
+    font-size: 13px;
+    font-weight: 300;
+    margin-top: 10px;
+    letter-spacing: 0.04em;
+  }
+
+  .form-body {
+    padding: 40px 48px 48px;
+  }
+
+  .section-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 32px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-label:first-of-type {
+    margin-top: 0;
+  }
+
+  .field-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .field.full { grid-column: 1 / -1; }
+  .field:last-child { margin-bottom: 0; }
+
+  label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--dark);
+    outline: none;
+    transition: border-color 0.2s ease;
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 0;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--gold);
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B6B6B' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.6;
+  }
+
+  .toggle-group {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+
+  .toggle-group input[type="radio"] { display: none; }
+
+  .toggle-group label {
+    flex: 1;
+    text-align: center;
+    padding: 12px 8px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    background: var(--white);
+    color: var(--grey);
+    border: none;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+  }
+
+  .toggle-group label:first-of-type {
+    border-right: 1px solid var(--border);
+  }
+
+  .toggle-group input[type="radio"]:checked + label {
+    background: var(--dark);
+    color: var(--gold);
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--gold);
+    color: var(--white);
+    border: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 32px;
+    transition: background 0.2s ease;
+  }
+
+  .submit-btn:hover { background: var(--gold-light); }
+  .submit-btn:disabled { background: var(--border); cursor: not-allowed; }
+
+  .form-footer {
+    text-align: center;
+    padding: 0 48px 32px;
+    font-size: 12px;
+    color: var(--grey);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 60px 48px;
+  }
+
+  .success-msg .tick {
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 20px;
+    color: var(--gold);
+  }
+
+  .success-msg h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 12px;
+  }
+
+  .success-msg p {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--grey);
+    line-height: 1.7;
+  }
+
+  .irg-tag {
+    text-align: center;
+    padding: 16px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--border);
+    border-top: 1px solid var(--border);
+    font-weight: 400;
+  }
+
+  @media (max-width: 560px) {
+    body { padding: 0; }
+    .form-header, .form-body { padding: 32px 24px; }
+    .form-footer { padding: 0 24px 24px; }
+    .field-group { grid-template-columns: 1fr; }
+    .field.full { grid-column: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="form-wrap">
+  <div class="form-header">
+    <h2>Request a Free Property Valuation</h2>
+    <p>We'll prepare a Comparable Market Analysis and be in touch within 48 hours</p>
+  </div>
+
+  <form id="valForm">
+    <input type="hidden" name="access_key" value="44c8b016-0bdf-45c3-a64b-ad9d43eaa901">
+    <input type="hidden" name="subject" value="New Property Valuation Request — IRG Property">
+    <input type="hidden" name="from_name" value="IRG Property Website">
+    <input type="checkbox" name="botcheck" style="display:none">
+
+    <div class="form-body">
+
+      <div class="section-label">Your Details</div>
+
+      <div class="field-group">
+        <div class="field">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" name="name" required placeholder="Your name">
+        </div>
+        <div class="field">
+          <label for="tel">Telephone *</label>
+          <input type="tel" id="tel" name="telephone" required placeholder="+351 or +44…">
+        </div>
+        <div class="field full">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email" required placeholder="your@email.com">
+        </div>
+      </div>
+
+      <div class="section-label">Property Details</div>
+
+      <div class="field-group">
+        <div class="field full">
+          <label for="address">Property Address or GPS Location *</label>
+          <input type="text" id="address" name="property_address" required placeholder="Street address or paste GPS coordinates">
+        </div>
+
+        <div class="field">
+          <label for="bedrooms">Bedrooms</label>
+          <select id="bedrooms" name="bedrooms">
+            <option value="">Select</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+            <option>6+</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="bathrooms">Bathrooms</label>
+          <select id="bathrooms" name="bathrooms">
+            <option value="">Select</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5+</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="internal">Internal Size (m²)</label>
+          <input type="number" id="internal" name="internal_size_m2" placeholder="e.g. 180">
+        </div>
+
+        <div class="field">
+          <label for="plot">Plot Size (m²)</label>
+          <input type="number" id="plot" name="plot_size_m2" placeholder="e.g. 800">
+        </div>
+
+        <div class="field">
+          <label for="age">Approximate Property Age</label>
+          <select id="age" name="property_age">
+            <option value="">Select</option>
+            <option>Under 5 years</option>
+            <option>5–10 years</option>
+            <option>10–20 years</option>
+            <option>20–30 years</option>
+            <option>30+ years</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="timeline">Your Selling Timeline</label>
+          <select id="timeline" name="selling_timeline">
+            <option value="">Select</option>
+            <option>Just exploring</option>
+            <option>3–6 months</option>
+            <option>6–12 months</option>
+            <option>Ready now</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Pool</label>
+          <div class="toggle-group">
+            <input type="radio" name="pool" id="pool_yes" value="Yes">
+            <label for="pool_yes">Yes</label>
+            <input type="radio" name="pool" id="pool_no" value="No">
+            <label for="pool_no">No</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Garage / Parking</label>
+          <div class="toggle-group">
+            <input type="radio" name="garage" id="garage_yes" value="Yes">
+            <label for="garage_yes">Yes</label>
+            <input type="radio" name="garage" id="garage_no" value="No">
+            <label for="garage_no">No</label>
+          </div>
+        </div>
+
+        <div class="field full">
+          <label for="notes">Tell Us About the Property</label>
+          <textarea id="notes" name="property_notes" placeholder="e.g. recently renovated, original condition, extended since built, any known issues…"></textarea>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">Request Valuation</button>
+
+    </div>
+  </form>
+
+  <div class="success-msg" id="successMsg">
+    <div class="tick">✓</div>
+    <h3>Request Received</h3>
+    <p>Thank you — a member of the IRG team will be in touch within 48 hours to discuss your property and arrange your Comparable Market Analysis.</p>
+  </div>
+
+  <div class="form-footer">
+    Your details are used solely to prepare your valuation and will not be shared with third parties.
+  </div>
+
+  <div class="irg-tag">IRG PROPERTY &nbsp;·&nbsp; ALMANCIL, ALGARVE</div>
+</div>
+
+<script>
+  document.getElementById('valForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+
+    const formData = new FormData(this);
+    const object = Object.fromEntries(formData);
+    const json = JSON.stringify(object);
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: json
+      });
+      const data = await res.json();
+      if (data.success) {
+        document.getElementById('valForm').style.display = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+      } else {
+        btn.disabled = false;
+        btn.textContent = 'Request Valuation';
+        alert('Something went wrong. Please try again or call us directly.');
+      }
+    } catch {
+      btn.disabled = false;
+      btn.textContent = 'Request Valuation';
+      alert('Something went wrong. Please try again or call us directly.');
+    }
+  });
+</script>
+
+</body>
+</html>
